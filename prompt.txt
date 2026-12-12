@@ -1,0 +1,235 @@
+CATATAN PROMPT - Thesis Guidance System (Vibe Coding Final Project, Tema 5)
+============================================================================
+Aturan lengkap: RULES.md bagian 11.
+- Catat SETIAP prompt (termasuk revisi dan yang gagal), teks persis apa adanya.
+- Append-only: tambah di bawah, jangan edit/hapus entri lama.
+- Nomor berurutan. Jangan tulis rahasia (API key, password, token) -> [DISEMBUNYIKAN].
+- Task baru boleh masuk "Done" setelah prompt-nya tercatat di sini.
+
+FORMAT ENTRI
+------------
+=== PROMPT #001 ===
+Tanggal/Waktu : YYYY-MM-DD HH:MM
+Task          : T-xx
+Tool/Model    : <nama tool> / <nama model>
+Jenis         : awal | lanjutan | perbaikan bug | pertanyaan
+Prompt        :
+<salin teks prompt persis di sini>
+
+Hasil singkat : <apa yang dihasilkan AI, 1-3 kalimat>
+Evaluasi      : diterima | diterima dengan revisi | ditolak
+Revisi manual : <apa yang kamu ubah/perbaiki sendiri, atau "-">
+Catatan       : <opsional>
+=======================
+
+
+ENTRI (mulai dari sini)
+------------------------
+
+=== PROMPT #001 ===
+Tanggal/Waktu : 2026-12-12 14:30
+Task          : -
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : awal
+Prompt        :
+coba kamu baca dan pahami ke 4 file berikut
+
+Hasil singkat : Membaca REQUIREMENTS.md, ARCHITECTURE.md, RULES.md, TASKS.md, dan prompt.txt; merangkum aturan bisnis, arsitektur, larangan, papan kanban, dan kewajiban pencatatan prompt.
+Evaluasi      : diterima
+Revisi manual : -
+Catatan       : Dicatat retroaktif, waktu perkiraan. Pesan uji koneksi "test" sebelum prompt ini tidak berisi instruksi sehingga tidak dijadikan entri tersendiri.
+=======================
+
+=== PROMPT #002 ===
+Tanggal/Waktu : 2026-12-12 14:31
+Task          : -
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : lanjutan
+Prompt        :
+opsi b terlebih dahulu
+
+Hasil singkat : Menyusun rencana implementasi bertahap (P0 + Fase 0-6) dan mengidentifikasi PostgreSQL belum terpasang di environment.
+Evaluasi      : diterima
+Revisi manual : -
+Catatan       : Dicatat retroaktif, waktu perkiraan. Jawaban pilihan: PostgreSQL native; eksekusi per task dengan persetujuan; task pertama T-01.
+=======================
+
+=== PROMPT #003 ===
+Tanggal/Waktu : 2026-12-12 14:32
+Task          : T-01
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : awal
+Prompt        :
+Baca REQUIREMENTS.md, ARCHITECTURE.md, dan RULES.md di root repo.
+Kerjakan task T-01 dari TASKS.md saja. Jangan menyentuh task lain
+(tidak ada package.json, Express, atau skema DB).
+
+Yang harus dikerjakan:
+1. Pastikan REQUIREMENTS.md, ARCHITECTURE.md, RULES.md, TASKS.md, dan prompt.txt
+   ada di root repo.
+2. git init.
+3. .gitignore berisi: node_modules/, .env, .env.*, !.env.example, dist/, *.log.
+   Jangan memasukkan prompt.txt ke .gitignore.
+4. Buat struktur folder sesuai ARCHITECTURE.md bagian 2:
+   client/src/{pages,components,api,context},
+   server/src/{config,routes,controllers,services,models,middlewares,utils},
+   server/db, server/tests.
+   Taruh file .gitkeep di setiap folder yang masih kosong.
+5. README.md kerangka: ringkasan proyek, stack, struktur folder, dan status
+   "sedang dikembangkan".
+6. Tambahkan entri ke prompt.txt sesuai format RULES.md bagian 11.
+   Salin teks prompt persis apa adanya, jangan diringkas atau diperbaiki:
+   - #001 (Task: -, sesi perencanaan):
+     coba kamu baca dan pahami ke 4 file berikut
+   - #002 (Task: -, sesi perencanaan):
+     opsi b terlebih dahulu (jawaban pilihan: PostgreSQL native; eksekusi per task dengan persetujuan; task pertama T-01)
+   - #003 (Task: T-01): prompt ini sendiri, persis apa adanya.
+7. Commit awal dengan pesan "chore: inisialisasi repositori (T-01)".
+
+Verifikasi sebelum menyatakan selesai:
+- struktur folder cocok dengan ARCHITECTURE.md bagian 2
+- `git check-ignore prompt.txt` tidak mengeluarkan output
+- `git status` bersih setelah commit
+
+Tulis asumsi yang kamu ambil. Berhenti setelah T-01 dan minta persetujuan
+saya sebelum lanjut ke task berikutnya.
+
+Hasil singkat : Tidak dieksekusi karena agen masih Plan mode (dilarang menulis file); instruksi dan asumsi verifikasi sudah disiapkan.
+Evaluasi      : ditolak
+Revisi manual : -
+Catatan       : Dicatat retroaktif, waktu perkiraan. Tidak dieksekusi (Plan mode). Placeholder pada teks prompt diganti teks asli #001/#002.
+=======================
+
+=== PROMPT #004 ===
+Tanggal/Waktu : 2026-12-12 14:33
+Task          : -
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : awal
+Prompt        :
+Baca REQUIREMENTS.md, ARCHITECTURE.md, RULES.md, dan TASKS.md.
+Ini perubahan dokumen, bukan task T-xx. Ubah HANYA tiga hal berikut dan
+jangan mengubah bagian lain:
+
+1. REQUIREMENTS.md, AC-04: BR-05 (indeks uq_pengajuan_aktif) mencegah satu
+   mahasiswa punya dua pengajuan DIAJUKAN, jadi skenario lama tidak bisa dibuat
+   lewat API. Ubah AC-04 menjadi tes level database: jika mahasiswa X sudah punya
+   baris bimbingan, INSERT bimbingan kedua untuk mahasiswa yang sama harus
+   ditolak dengan kode PostgreSQL 23505, dan kuota dosen tidak berubah.
+   Samakan ARCHITECTURE.md bagian 7 dan T-13 agar konsisten dengan perubahan ini.
+2. TASKS.md, T-04 (seed): Dosen A harus 4/5, dengan 4 baris pengajuan berstatus
+   DISETUJUI beserta 4 baris bimbingan yang konsisten (bimbingan.pengajuan_id
+   wajib terisi), ditambah 3 pengajuan DIAJUKAN ke Dosen A dari 3 mahasiswa lain
+   (untuk AC-01). Dosen B 0/5.
+3. TASKS.md, T-13: tes AC-02 membuat sendiri 50 mahasiswa dan 50 pengajuan
+   DIAJUKAN secara dinamis (BR-05 butuh mahasiswa berbeda), bukan memakai seed.
+
+Tampilkan diff perubahan, lalu tambahkan entri prompt ini ke prompt.txt sesuai
+RULES.md bagian 11 (Task: -, Jenis: awal). Minta persetujuan saya sebelum commit.
+
+Hasil singkat : Menyiapkan patch AC-04, ARCHITECTURE bagian 7, T-04, dan T-13; belum menulis file karena masih Plan mode.
+Evaluasi      : ditolak
+Revisi manual : -
+Catatan       : Dicatat retroaktif, waktu perkiraan. Jawaban dua pertanyaan: mencatat prompt terdahulu (#003 dan #004 pada penomoran saat itu); memperbaiki juga DoD REQUIREMENTS baris 117 dan ARCHITECTURE baris 236.
+=======================
+
+=== PROMPT #005 ===
+Tanggal/Waktu : 2026-12-12 14:36
+Task          : -
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : lanjutan
+Prompt        :
+Terapkan perubahan dokumen dengan koreksi berikut:
+1. Tulis ke prompt.txt dalam urutan #001, #002, #003, #004 dengan timestamp
+   menaik. Teks asli #001 dan #002:
+   #001: coba kamu baca dan pahami ke 4 file berikut
+   #002: opsi b terlebih dahulu (jawaban pilihan: PostgreSQL native; eksekusi per task dengan persetujuan; task pertama T-01)
+2. Pada hunk DoD, pastikan tidak ada baris ganda; tampilkan hasilnya.
+3. Revisi AC-04 (REQUIREMENTS, ARCHITECTURE §7, T-13): siapkan data via SQL
+   (mahasiswa sudah punya bimbingan + satu pengajuan DIAJUKAN ke dosen lain),
+   panggil service setujuiPengajuan, harapkan MAHASISWA_SUDAH_PUNYA_PEMBIMBING
+   dan kuota dosen tujuan kembali seperti semula.
+Jangan commit; tampilkan git diff lengkap.
+
+Hasil singkat : AC-04 difinalkan sebagai tes integrasi service (data disiapkan via SQL); ARCHITECTURE §7/baris 236, T-04, T-13, dan DoD disesuaikan; prompt.txt diisi #001-#005.
+Evaluasi      : diterima
+Revisi manual : -
+Catatan       : Placeholder pada prompt diganti teks asli #001/#002 saat pencatatan. Dicatat retroaktif, waktu perkiraan. Pesan administratif "eksekusi" tidak dicatat sebagai entri tersendiri (RULES bagian 11 butir 11); disebut di sini.
+=======================
+
+=== PROMPT #006 ===
+Tanggal/Waktu : 2026-12-12 14:40
+Task          : -
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : lanjutan
+Prompt        :
+Sebelum lanjut, tampilkan isi lengkap bagian ENTRI di prompt.txt, lalu perbaiki:
+1. Pisahkan: #004 = teks asli prompt tiga perubahan dokumen (jawaban saya atas
+   dua pertanyaanmu dicatat di kolom Catatan), pesan koreksi = #005.
+2. Pastikan tidak ada placeholder <TEMPEL ...> tersisa.
+3. Entri #001-#004 diberi Catatan "dicatat retroaktif, waktu perkiraan".
+4. REQUIREMENTS.md AC-04: ganti "melewati API" menjadi "bukan lewat API".
+Jangan commit; tampilkan hasilnya.
+
+Hasil singkat : prompt.txt dinomori ulang (#004 = prompt tiga perubahan, #005 = pesan koreksi), placeholder diganti teks asli, Catatan retroaktif ditambahkan, dan frasa AC-04 diubah menjadi "bukan lewat API".
+Evaluasi      : diterima
+Revisi manual : -
+Catatan       : Dicatat retroaktif, waktu perkiraan. Frasa "<TEMPEL ...>" pada prompt adalah kutipan instruksi, bukan placeholder yang belum terisi.
+=======================
+
+=== PROMPT #007 ===
+Tanggal/Waktu : 2026-12-12 14:43
+Task          : -
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : lanjutan
+Prompt        :
+Ini perubahan dokumen, bukan task T-xx. Lakukan hanya dua hal:
+1. RULES.md bagian 11: tambahkan aturan baru di akhir daftar aturan:
+   "Pengecualian: pesan yang hanya berisi persetujuan atau perintah administratif
+   singkat (contoh: 'ya', 'lanjut', 'terapkan', 'commit') tidak dicatat sebagai
+   entri sendiri; cukup disebut di kolom Catatan entri prompt substantif yang
+   terkait. Pesan yang berisi instruksi baru, perubahan, atau koreksi tetap dicatat."
+   Jangan ubah bagian lain.
+2. prompt.txt: tampilkan dulu daftar entri yang ada dan nomor berikutnya. Tambahkan
+   entri untuk pesan substantif yang belum tercatat, berurutan, dengan prompt ini
+   sebagai entri terakhir (teks persis apa adanya, Task: -). Waktu entri retroaktif
+   ditandai "waktu perkiraan".
+Jangan commit; tampilkan diff lengkap dan isi bagian ENTRI.
+
+Hasil singkat : RULES.md bagian 11 mendapat butir 11 tentang pengecualian pesan administratif; prompt.txt ditambah #006 dan #007.
+Evaluasi      : diterima
+Revisi manual : -
+Catatan       : Pesan administratif "eksekusi" tidak dijadikan entri tersendiri sesuai butir 11 baru; disebut pada Catatan #005.
+=======================
+
+=== PROMPT #008 ===
+Tanggal/Waktu : 2026-12-12 14:46
+Task          : T-01
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : awal
+Prompt        :
+Baca REQUIREMENTS.md, ARCHITECTURE.md, dan RULES.md di root repo.
+Kerjakan task T-01 dari TASKS.md saja. Jangan menyentuh task lain
+(tidak ada package.json, Express, atau skema DB).
+
+1. git init.
+2. .gitignore berisi: node_modules/, .env, .env.*, !.env.example, dist/, *.log.
+   Jangan memasukkan prompt.txt ke .gitignore.
+3. Buat struktur folder sesuai ARCHITECTURE.md bagian 2:
+   client/src/{pages,components,api,context},
+   server/src/{config,routes,controllers,services,models,middlewares,utils},
+   server/db, server/tests. Taruh .gitkeep di setiap folder yang kosong.
+4. README.md kerangka: ringkasan, stack, struktur folder, status "sedang dikembangkan".
+5. Tambahkan HANYA entri untuk prompt ini ke prompt.txt (nomor lanjutan dari yang
+   terakhir, Task: T-01, teks persis apa adanya).
+6. Commit awal "chore: inisialisasi repositori (T-01)". Commit ini mencakup 4 dokumen
+   MD, prompt.txt, dan semua perubahan dokumen yang sudah ada.
+
+Verifikasi sebelum menyatakan selesai: struktur folder cocok dengan ARCHITECTURE.md
+bagian 2; `git check-ignore prompt.txt` tanpa output; `git status` bersih.
+Tulis asumsi yang kamu ambil. Berhenti setelah T-01 dan minta persetujuan saya.
+
+Hasil singkat : Repositori diinisialisasi, .gitignore dan README kerangka dibuat, struktur folder 3-tier lengkap dengan .gitkeep, dan prompt dicatat sebagai #008.
+Evaluasi      : diterima
+Revisi manual : -
+Catatan       : Commit awal dibuat pada prompt ini.
+=======================
