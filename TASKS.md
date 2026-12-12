@@ -17,10 +17,6 @@ _(kosong — isi dengan task yang sedang dikerjakan)_
 ## 📋 To Do
 
 ### Fase 0 — Persiapan
-- [ ] **T-01 🤖 Inisialisasi repositori**
-  - Buat struktur folder (`client/`, `server/`, 4 file MD di root), `.gitignore`, README awal.
-  - Buat `prompt.txt` kosong di root (isi header singkat). Pastikan **tidak** ada di `.gitignore`.
-  - *Selesai jika:* repo bisa di-clone, struktur sesuai `ARCHITECTURE.md` bagian 2, dan `prompt.txt` ada.
 - [ ] **T-02 🤖 Setup server Express**
   - Express, `dotenv`, `pg`, struktur `routes/controllers/services/models/middlewares/utils`, `.env.example`.
   - Endpoint `GET /api/health`.
@@ -119,7 +115,7 @@ _(kosong — isi dengan task yang sedang dikerjakan)_
 
 ## ✅ Done
 
-_(pindahkan task yang selesai ke sini beserta tanggal dan catatan singkat)_
+- [x] **T-01 🤖 Inisialisasi repositori** — 2026-12-12 — commit `a64d474`.
 
 ---
 
