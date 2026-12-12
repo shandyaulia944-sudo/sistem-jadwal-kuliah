@@ -233,3 +233,48 @@ Evaluasi      : diterima
 Revisi manual : -
 Catatan       : Commit awal dibuat pada prompt ini.
 =======================
+
+=== PROMPT #009 ===
+Tanggal/Waktu : 2026-12-12 14:53
+Task          : T-02
+Tool/Model    : OpenCode / Big Pickle (High)
+Jenis         : awal
+Prompt        :
+Baca REQUIREMENTS.md, ARCHITECTURE.md, dan RULES.md di root repo.
+Pertama, pindahkan T-01 ke kolom Done di TASKS.md (tanggal hari ini, catatan:
+commit a64d474), lalu commit terpisah "docs: T-01 selesai".
+
+Kemudian kerjakan task T-02 dari TASKS.md saja. Jangan menyentuh task lain
+(tidak ada skema DB, auth, atau endpoint selain /api/health).
+
+1. server/package.json: CommonJS, dependensi express, dotenv, pg.
+   Script: "start": "node src/server.js", "dev": "node --watch src/server.js".
+2. Pisahkan src/app.js (membuat dan mengekspor app Express) dan src/server.js
+   (membaca config dan memanggil listen), agar tes nanti bisa mengimpor app tanpa
+   membuka port.
+3. src/config/env.js: baca DATABASE_URL, JWT_SECRET, JWT_EXPIRES_IN, PORT dari
+   .env lewat dotenv; hentikan server dengan pesan jelas jika variabel wajib kosong.
+4. src/config/db.js: ekspor pg Pool dari DATABASE_URL (max 20). Belum ada query.
+5. Pasang express.json() dan satu route GET /api/health yang mengembalikan
+   200 dengan { "data": { "status": "ok" } }, lewat pola routes -> controllers
+   sesuai RULES.md bagian 2.
+6. server/.env.example berisi:
+   DATABASE_URL=postgres://postgres:<password>@localhost:5432/bimbingan_ta
+   JWT_SECRET=<acak>
+   JWT_EXPIRES_IN=1h
+   PORT=3000
+   Jangan membuat .env asli dan jangan menyimpan rahasia apa pun.
+7. Tambahkan HANYA entri untuk prompt ini ke prompt.txt (nomor lanjutan,
+   Task: T-02, teks persis apa adanya).
+8. Update README.md dengan cara menjalankan server (setelah package.json ada).
+9. Commit "feat: setup server Express (T-02)".
+
+Verifikasi: server berjalan dengan `npm run dev` dan GET /api/health mengembalikan
+200; git status bersih setelah commit.
+Tulis asumsi yang kamu ambil. Berhenti setelah T-02 dan minta persetujuan saya.
+
+Hasil singkat : T-01 dipindah ke Done (commit ac8c8c7); server Express dengan pemisahan app/server, config env & pool pg, endpoint GET /api/health, .env.example, dan README cara menjalankan.
+Evaluasi      : diterima
+Revisi manual : -
+Catatan       : -
+=======================

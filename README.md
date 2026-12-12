@@ -40,7 +40,23 @@ server/tests
 - `TASKS.md` — papan kanban task pengerjaan.
 - `prompt.txt` — catatan seluruh prompt yang dipakai selama pengembangan.
 
-## Menjalankan
+## Menjalankan Server
 
-Cara instalasi, menjalankan server/klien, dan menjalankan tes akan ditambahkan pada task
-berikutnya (T-02 dan seterusnya).
+Prasyarat: Node.js dan npm. PostgreSQL belum dipakai pada tahap ini (skema baru dibuat pada
+T-03), tetapi `DATABASE_URL` dan `JWT_SECRET` wajib terisi agar server mau start.
+
+```bash
+cd server
+npm install
+cp .env.example .env      # Windows: copy .env.example .env
+npm run dev               # atau: npm start
+```
+
+Isi `.env` dengan nilai nyata; berkas ini tidak boleh di-commit. Cek endpoint health:
+
+```bash
+curl http://localhost:3000/api/health
+# {"data":{"status":"ok"}}
+```
+
+Klien React dan perintah tes akan ditambahkan pada task berikutnya.

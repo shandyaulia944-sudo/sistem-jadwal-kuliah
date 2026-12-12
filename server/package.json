@@ -1,0 +1,16 @@
+{
+  "name": "bimbingan-ta-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "REST API sistem bimbingan tugas akhir",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
